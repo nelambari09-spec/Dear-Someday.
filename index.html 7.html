@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dear, Someday.</title>
+<meta name="claude:search" content="A cozy pastel diary-style time capsule with pixel art. Record a voicemail or write a letter to your future self, choose a delivery date, and seal it. Letters seal with wax and stamps and hang on a spinning pixel tree; send yourself songs, fill a gratitude jar with stars, use a focus timer; voice messages wait in your pocket.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Gaegu&family=Nunito:wght@400;600&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--win:#ffffff;--ink:#5e3a50;--line:#e3a9bd;--soft:#ffe3ec;--lav:#f3edff;--blue:#eef7fd;--butter:#fff8dc;--accent:#b02f66;--on:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:light;--bg:#ffffff;--win:#ffffff;--ink:#5e3a50;--line:#e3a9bd;--soft:#ffe3ec;--lav:#f3edff;--blue:#eef7fd;--butter:#fff8dc;--accent:#b02f66;--on:#ffffff}}
+:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--win:#ffffff;--ink:#5e3a50;--line:#e3a9bd;--soft:#ffe3ec;--lav:#f3edff;--blue:#eef7fd;--butter:#fff8dc;--accent:#b02f66;--on:#ffffff}
+html{scroll-behavior:smooth}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;padding:34px 14px;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;background:var(--bg) radial-gradient(color-mix(in srgb,var(--win) 55%,transparent) 2px,transparent 3px) 0 0/22px 22px}
+.win{position:relative;z-index:1;max-width:500px;margin:auto;padding:26px 22px;border:4px solid var(--line);border-radius:30px 26px 34px 24px;box-shadow:0 0 0 6px var(--lav),0 14px 34px #5b356033;background:var(--win) repeating-linear-gradient(93deg,transparent 0 5px,#c98fb40d 5px 6px)}
+.win::before{content:"";position:absolute;top:-16px;left:50%;width:110px;height:28px;margin-left:-55px;rotate:-3deg;background:repeating-linear-gradient(45deg,#ffe39acc 0 8px,#fff1c4cc 8px 16px)}
+.win::after{content:"";position:absolute;inset:8px;border:2px dashed color-mix(in srgb,var(--line) 55%,transparent);border-radius:22px;pointer-events:none}
+header{position:relative;text-align:center}
+h1{font:600 2rem/1.2 "Pixelify Sans",monospace;margin:4px 0 0}
+.corner{position:absolute;right:-4px;top:-12px;color:var(--accent);font-size:13px}
+.hand,h2,.paper,textarea{font-family:Gaegu,cursive;font-size:1.25rem}
+.hand{margin:2px 0;text-align:center;rotate:-1deg}
+h2{font-size:1.6rem;margin:28px 0 10px;text-align:center}
+h2::before,h2::after{content:" ✿ ";color:var(--line);font-size:1rem}
+.px{image-rendering:pixelated;vertical-align:middle}
+#scene,#leaves{display:block;width:100%;image-rendering:pixelated;border:5px solid var(--soft);outline:2px solid var(--line);border-radius:18px}
+button,.btn{font:700 .95rem Fredoka,Nunito,sans-serif;color:var(--ink);background:var(--butter);border:2.5px solid var(--line);border-radius:999px;box-shadow:0 3px 0 var(--line);padding:8px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:translate .2s,box-shadow .2s,filter .2s}
+button:hover:enabled,.btn:hover{translate:0 -2px;box-shadow:0 5px 0 var(--line);filter:brightness(1.05)}
+button:active:enabled{translate:0 2px;box-shadow:0 1px 0 var(--line)}
+button:disabled{opacity:.55;cursor:default}
+.main{background:var(--accent);color:var(--on)}
+#rec{background:var(--soft);color:var(--ink);font-size:1.15rem;padding:12px 30px}
+#seal{font-size:1.15rem;padding:12px 30px}
+#seal::before,#seal::after{content:"✦"}
+:focus-visible{outline:3px dashed var(--accent);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.center{justify-content:center;text-align:center}
+#tabs button{flex:1;justify-content:center;border-radius:16px 16px 10px 10px;padding:11px}
+#tab-voice{background:var(--soft)}
+#tab-letter{background:var(--lav)}
+#tabs [aria-selected=true]{translate:0 -4px;box-shadow:0 7px 0 var(--line);border-color:var(--accent)}
+#tabs button:hover .px{rotate:-9deg}
+.px{transition:rotate .2s}
+section{animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+label{display:block;margin:16px 0;font:600 1rem Fredoka,Nunito,sans-serif}
+input,textarea{display:block;width:100%;margin-top:6px;color:var(--ink);background:var(--blue);border:2.5px solid var(--line);border-radius:16px;padding:10px 14px}
+input{font:600 1rem Nunito,sans-serif}
+#label{background:var(--lav)}
+textarea,.paper{line-height:30px;background:var(--win) repeating-linear-gradient(transparent 0 29px,color-mix(in srgb,var(--line) 40%,transparent) 29px 30px);background-attachment:local;white-space:pre-wrap;overflow-wrap:anywhere}
+#presets button{font-size:.82rem;padding:4px 12px;background:var(--blue)}
+#wave{display:none;justify-content:center;align-items:center;gap:4px;height:34px}
+.on #wave{display:flex}
+#wave i{width:5px;height:8px;border-radius:5px;background:var(--accent);animation:wave .8s ease-in-out infinite alternate}
+#wave i:nth-child(3n){animation-delay:-.5s}
+#wave i:nth-child(3n+1){animation-delay:-.25s}
+@keyframes wave{to{height:30px}}
+audio{width:100%;margin-top:6px}
+#doodle{width:74px;height:44px;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+#doodle path{stroke-dasharray:200;animation:draw 1.3s ease-out}
+@keyframes draw{from{stroke-dashoffset:200}}
+.note{position:relative;background:var(--butter);border-radius:6px 18px 8px 20px;padding:14px;margin-bottom:14px;box-shadow:3px 4px 0 var(--lav)}
+.note h3{margin:0;font:600 1.1rem Fredoka,sans-serif;overflow-wrap:anywhere}
+.due{animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+#tree{position:relative}
+.mail{position:absolute;width:28px;height:20px;padding:0;margin:-10px 0 0 -14px;border-width:2px;border-radius:3px;background:var(--on);box-shadow:0 2px 0 var(--line)}
+.mail::before{content:"";position:absolute;inset:0;background:var(--line);clip-path:polygon(0 0,100% 0,50% 65%)}
+.mail.due::before{background:#d9446f}
+.float{position:fixed;z-index:0;pointer-events:none;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+#sealed{position:fixed;inset:0;z-index:5;background:#3b2450e6;color:#ffeaf2;display:grid;place-content:center;justify-items:center;gap:22px;padding:20px;text-align:center;font:600 1.3rem Fredoka,sans-serif}
+.env{position:relative;width:200px;height:130px;background:#fffaf0;border:4px solid #c98fb4;border-radius:8px;perspective:500px}
+.flap{position:absolute;inset:0 0 auto;height:78px;background:#f5b8cd;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;animation:shut 1.4s .3s ease-in-out both}
+@keyframes shut{from{transform:rotateX(175deg)}}
+.env b{position:absolute;left:78px;top:48px;font-size:52px;line-height:1;color:#a63d70;animation:appear .5s 1.6s both}
+@keyframes appear{from{opacity:0;scale:1.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#tabs button{flex-direction:column;gap:3px;padding:8px 2px;font-size:.82rem}
+#tab-song{background:var(--blue)}
+#leaves{width:100%}
+.spark{position:absolute;color:#e8a93c;font-size:1.5rem;pointer-events:none;animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2;scale:.5}}
+.mail::after{content:"";position:absolute;left:8px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--wax,transparent)}
+#chooser{position:fixed;inset:0;z-index:4;background:#3b2450cc;display:grid;place-content:center;padding:16px}
+#chooser>div{background:var(--win);border:4px solid var(--line);border-radius:24px;padding:18px;max-width:340px;text-align:center}
+#chooser .row{justify-content:center}
+.wax{width:42px;height:42px;padding:0;background:var(--wax)}
+.wax:hover:enabled{background:var(--wax)}
+#chooser [aria-pressed=true]{outline:3px solid var(--accent);outline-offset:3px}
+.sheet{position:absolute;left:18px;right:18px;top:10px;height:95px;background:repeating-linear-gradient(#fff 0 13px,#e3c4d6 13px 14px);border:2px solid #c98fb4;animation:slide 1.3s ease-in both}
+@keyframes slide{from{transform:translateY(-130px) rotate(-6deg)}}
+.front{position:absolute;inset:0;background:#fbdbe6;clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%)}
+.env .flap{animation:shut 1s 1.3s ease-in-out both}
+.env b{animation-delay:2.4s;color:var(--wax,#a63d70)}
+.env .stamp{position:absolute;right:8px;bottom:8px;border:3px dotted #c98fb4;background:#fffaf0;padding:3px;box-sizing:content-box;animation:appear .5s 2.9s both}
+.glass{position:relative;height:300px;max-width:240px;margin:24px auto 8px;border:4px solid #9fc3dc;border-radius:30px 30px 46px 46px;background:linear-gradient(100deg,#ffffff66,#d5eaf733 30%,#ffffff22);cursor:pointer}
+.glass::before{content:"";position:absolute;left:24px;right:24px;top:-20px;height:18px;border-radius:5px;background:repeating-linear-gradient(90deg,#b9bcc8 0 5px,#e3e5ec 5px 9px)}
+.glass button{position:absolute;width:34px;height:34px;padding:0;border:0;border-radius:0;box-shadow:none;background:var(--c);clip-path:polygon(50% 0,64% 33%,100% 38%,74% 62%,82% 98%,50% 79%,18% 98%,26% 62%,0 38%,36% 33%)}
+.glass button:hover:enabled{background:var(--c);box-shadow:none}
+.glass .new{animation:fall 1.2s cubic-bezier(.4,0,.6,1.3)}
+@keyframes fall{from{bottom:105%;rotate:240deg}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#tabs{flex-wrap:wrap}#tabs button{flex:1 1 28%}
+#lockbox{position:fixed;inset:0;z-index:6;background:#3b2450e6;display:grid;place-content:center;padding:16px}
+#lockbox>div{background:var(--win);border:4px solid var(--line);border-radius:24px;padding:18px;max-width:340px;text-align:center}
+select{font:inherit;color:var(--ink);background:var(--blue);border:2.5px solid var(--line);border-radius:12px;padding:6px}
+#stickers button{padding:5px 9px}#stickers [aria-pressed=true]{background:var(--soft);outline:3px solid var(--accent)}
+#own{width:90px;margin:0}
+.mail span{position:absolute;left:3px;top:-17px;font-size:14px}
+#pet{width:110px!important;display:block;margin:auto}
+#chat{max-height:260px;overflow:auto}.bubble{padding:8px 14px;border-radius:16px;background:var(--lav);width:fit-content;max-width:85%;overflow-wrap:anywhere}.bubble.me{background:var(--soft);margin-left:auto}
+#backdrop{width:100%;image-rendering:pixelated;border-radius:18px}
+#clock{font:600 3.4rem "Pixelify Sans",monospace;text-align:center}
+.fly{position:fixed;width:5px;height:5px;border-radius:50%;background:#ffe27a;box-shadow:0 0 9px 3px #ffe27a99;pointer-events:none;z-index:2;animation:float 4s ease-in-out infinite}
+</style>
+</head>
+<body>
+<main class="win">
+<header><span class="corner" aria-hidden="true">♥ ♥ ♥</span><h1>Dear, Someday. <canvas class="px" data-s="heart"></canvas></h1><p class="hand">A little hello from your past self.</p></header>
+<div class="row" id="tabs" role="tablist">
+<button id="tab-voice" role="tab"><canvas class="px" data-s="cassette"></canvas>Voicemail</button><button id="tab-letter" role="tab"><canvas class="px" data-s="envelope"></canvas>Letter</button><button id="tab-song" role="tab"><canvas class="px" data-s="note"></canvas>Song</button><button id="tab-jar" role="tab"><canvas class="px" data-s="star"></canvas>Jar</button><button id="tab-focus" role="tab"><canvas class="px" data-s="flower"></canvas>Focus</button>
+</div>
+<section class="voice" id="booth">
+<canvas id="scene" width="96" height="64" role="img" aria-label="A pixel desk with a cassette, envelope, flowers and lamp under a moonlit window"></canvas>
+<p class="hand">Say it like you’re talking to a friend. ♡</p><p id="status" class="center" aria-live="polite">Whenever you’re ready, we’re listening.</p><div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="row center"><button id="rec"><canvas class="px" data-s="mic"></canvas><span id="recl">Record</span></button>
+<svg id="doodle" viewBox="0 0 74 44" aria-label="A little heart doodle" hidden><path d="M22 38C2 24 6 6 16 8c5 1 6 6 6 8 1-5 6-10 12-7 9 6-2 20-12 29M36 34c8-9 12 5 18-2s6-10 14-6"/></svg></div>
+<label id="upload" hidden>Or choose an audio file<input type="file" id="file" accept="audio/*"></label>
+<div id="back" hidden><p class="hand">Listen back, little you ♪</p><audio id="preview" controls></audio></div>
+</section>
+<section class="letter">
+<label>Dear future me,<textarea id="text" rows="9" maxlength="4000" placeholder="Hi you. Right now I’m…"></textarea></label>
+</section>
+<section class="song"><p class="hand">Send your future self a song ♪</p>
+<label>Song and artist<input id="song" maxlength="80"></label>
+<label>Song link, if you have one<input id="link" type="url" maxlength="300" placeholder="https://"></label>
+<label>A note with it<textarea id="why" rows="3" maxlength="500" placeholder="This song reminds me of…"></textarea></label></section>
+<section class="jar"><label>What are you grateful for today?<textarea id="thanks" rows="3" maxlength="300"></textarea></label>
+<div class="row center"><button class="main" id="fold" disabled>Fold it into a star</button></div>
+<div class="glass" id="jar"></div><p class="hand">Tap the jar to let one drift back to you.</p><p id="drift" class="paper center" aria-live="polite"></p></section>
+<section class="focus"><canvas id="backdrop" width="96" height="54"></canvas><div class="row center" id="skies"></div><div id="clock" role="timer">25:00</div>
+<div class="row center"><button data-f="15">15 min</button><button data-f="25">25 min</button><button data-f="50">50 min</button></div><div class="row center"><button class="main" id="go">Start</button></div>
+<p class="hand">Background sound</p><div class="row center" id="sounds"></div></section>
+<div id="form"><p class="hand">Pick a sticker</p><div class="row center" id="stickers"></div><div class="row center"><input id="own" maxlength="4" placeholder="or yours" aria-label="Your own emoji"></div>
+<div class="row center">Messages can travel up to <select id="limit" aria-label="Future limit"><option value="1">1 year</option><option value="3">3 years</option><option value="5" selected>5 years</option><option value="10">10 years</option></select></div><label>Give this little moment a name ♡<input id="label" maxlength="50" placeholder="For a rainy December..."></label>
+<label>When should this little message find you?<input id="when" type="datetime-local"></label>
+<div class="row" id="presets"><button data-y="1">In one year</button><button data-y="5">In five years</button><button data-m="1">In one month</button><button data-min="1440">Tomorrow</button></div>
+<div class="row center"><button class="main" id="seal" disabled>Seal with care</button></div>
+</div><p id="note" class="center" aria-live="polite">Opening your pocket…</p>
+<section class="voice"><h2>Messages in your pocket</h2><div id="shelf"></div></section>
+<section class="letter"><h2>Your letter tree</h2>
+<div id="tree"><canvas id="leaves" width="80" height="100" role="img" aria-label="A spinning pixel tree"></canvas><span class="spark" aria-hidden="true" style="left:8%;top:18%;animation-delay:-0.0s">✦</span><span class="spark" aria-hidden="true" style="left:88%;top:28%;animation-delay:-0.3s">✦</span><span class="spark" aria-hidden="true" style="left:3%;top:52%;animation-delay:-0.6s">✦</span><span class="spark" aria-hidden="true" style="left:92%;top:58%;animation-delay:-0.9s">✦</span><span class="spark" aria-hidden="true" style="left:12%;top:80%;animation-delay:-1.2s">✦</span><span class="spark" aria-hidden="true" style="left:84%;top:84%;animation-delay:-1.5s">✦</span><div id="hung"></div></div>
+<p id="treeline" class="center"></p><div id="reader"></div></section>
+<section class="song"><h2>Songs waiting for you</h2><div id="songs"></div></section>
+</main>
+<div id="chooser" role="dialog" aria-label="Seal your letter" hidden><div><p class="hand">Pick your favourite wax</p><div class="row" id="waxes"></div><p class="hand">and a stamp</p><div class="row" id="stamps"></div><div class="row"><button id="later">Not yet</button><button class="main" id="press">Press the seal</button></div></div></div>
+<div id="lockbox" role="dialog" aria-label="Voicemail passcode" hidden><div><p class="hand">This is necessary so that nothing happens to your private voicemails, like in the movie ✨</p><p id="lockmsg" aria-live="polite"></p>
+<input id="pass" type="password" maxlength="20" aria-label="Passcode"><label>A hint, in case you forget<input id="hint" maxlength="50"></label><div class="row center"><button id="nope">Not now</button><button class="main" id="ok">Unlock</button></div></div></div>
+<div id="sealed" role="status" hidden><div class="env"><div class="sheet"></div><div class="front"></div><div class="flap"></div><b>♥</b><canvas class="px stamp"></canvas></div>Your little message is tucked away safely!<span class="hand">sealed with care ✿</span></div>
+<script>
+const $=id=>document.getElementById(id);
+let audio=null,recorder=null,store=null,tapes=[],mode='voice',ctx=null,f=0;
+const say=t=>$('note').textContent=t;
+const local=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+function pick(y=0,m=0,min=0){const d=new Date();d.setFullYear(d.getFullYear()+y);d.setMonth(d.getMonth()+m);d.setMinutes(d.getMinutes()+min+(min?1:0));$('when').value=local(d)}
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>pick(+b.dataset.y||0,+b.dataset.m||0,+b.dataset.min||0));
+pick(1);
+function wake(){try{ctx=ctx||new AudioContext();ctx.resume()}catch(e){}}
+function chime(){wake();if(!ctx)return;[659,988].forEach((hz,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.2;o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+1.3);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.3)})}
+
+/* pixel art */
+const INK={k:'#6b3a5e',p:'#f5a9bf',w:'#fffaf0',l:'#c9b6ee',y:'#ffd978'};
+const ART={
+pet:['  k      k  ',' kpk    kpk ',' kpkkkkkkpk ','kwwwwwwwwwwk','kwkwwwwwwkwk','kwwwwppwwwwk','kpwwwkkwwwpk',' kwwwwwwwwk ','  kkkkkkkk  '],
+note:['   kkkk','   k  k','   k  k','   k  k',' kkk kkk','kkkk kkkk',' kk   kk '],
+cassette:['kkkkkkkkkkkk','kppppppppppk','kpwwwwwwwwpk','kpwkwwwwkwpk','kpwwwwwwwwpk','kppppppppppk','kplkkkkkklpk','kkkkkkkkkkkk'],
+envelope:['kkkkkkkkkkkk','kkwwwwwwwwkk','kwkwwwwwwkwk','kwwkwwwwkwwk','kwwwkppkwwwk','kwwwwppwwwwk','kwwwwwwwwwwk','kkkkkkkkkkkk'],
+heart:[' pp pp ','ppppppp','ppppppp',' ppppp ','  ppp  ','   p   '],
+flower:[' l l ','lllll',' lyl ','lllll',' l l '],
+star:['  y  ',' yyy ','yyyyy',' yyy ',' y y '],
+mic:['  kkk  ','  kpk  ','  kpk  ','k kpk k','k kkk k',' k   k ','  kkk  ','   k   ',' kkkkk ']};
+Object.assign(INK,{k:'#8a4a6b',p:'#ff9fbd',w:'#fffdfd',l:'#cdb8ff',y:'#ffd964',b:'#ff6f9c'});
+Object.assign(ART,{
+cassette:[' kkkkkkkkkk ','kppppppppppk','kpwwwwwwwwpk','kwkwwwwwwkwk','kwbwwkkwwbwk','kpwwwwwwwwpk','kppllllllppk',' kkkkkkkkkk '],
+envelope:[' kkkkkkkkkk ','kwpwwwwwwpwk','kwwpwwwwpwwk','kwwwpbbpwwwk','kwkwwbbwwkwk','kbbwwwwwwbbk','kwwwwkkwwwwk',' kkkkkkkkkk '],
+heart:[' pp pp ','pwppppp','pkpppkp',' bpppb ','  ppp  ','   p   '],
+flower:['  ppp  ',' ppppp ','ppyyypp','ppkykpp','ppbybpp',' ppppp ','  ppp  '],
+star:['   y   ','  yyy  ','yyyyyyy',' ykyky ',' byyyb ',' yy yy '],
+mic:[' kkkkk ',' kwppk ',' kkpkk ',' kbpbk ','k kkk k',' k   k ','  kkk  ','   k   ',' kkkkk '],
+note:['   kkkkkk','   kppppk','   k    k',' kkk  kkk','kppk kppk','kbpk kbpk',' kk   kk '],
+pet:['  kk    kk  ',' kppk  kppk ',' kppkkkkppk ','kwwwwwwwwwwk','kwkkwwwwkkwk','kbbwwppwwbbk','kwwwwkkwwwwk',' kwwwwwwwwk ','  kkkkkkkk  ']});
+const box=(g,c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+const paint=(g,n,x,y,z=1)=>ART[n].forEach((r,j)=>[...r].forEach((c,i)=>c!==' '&&box(g,INK[c],x+i*z,y+j*z,z,z)));
+function disc(g,c,x,y,r){g.fillStyle=c;for(let j=-r;j<=r;j++){const w=Math.round(Math.sqrt(r*r-j*j));g.fillRect(Math.round(x)-w,Math.round(y)+j,w*2+1,1)}}
+function sprite(c,z){const a=ART[c.dataset.s];c.width=a[0].length;c.height=a.length;c.style.width=a[0].length*z+'px';paint(c.getContext('2d'),c.dataset.s,0,0)}
+document.querySelectorAll('canvas[data-s]').forEach(c=>sprite(c,c.dataset.s==='mic'?2.5:3));
+[['flower',4,8,5],['star',90,6,4],['heart',8,34,4],['star',94,38,3],['flower',91,66,5],['heart',3,72,3],['star',7,92,4],['heart',92,90,4]].forEach(([n,x,y,z],i)=>{const c=document.createElement('canvas');c.className='px float';c.dataset.s=n;c.setAttribute('aria-hidden','true');c.style.cssText=`left:${x}%;top:${y}%;animation-delay:${-i}s`;document.body.append(c);sprite(c,z)});
+function room(){
+  const g=$('scene').getContext('2d'),b=(...a)=>box(g,...a);
+  b('#fdf0f4',0,0,96,64);for(let x=4;x<96;x+=10)for(let y=4;y<44;y+=10)b('#ffffff',x+(y%20?5:0),y,1,1);
+  b('#fffaf0',27,3,42,34);b('#4d4a86',29,5,38,30);b('#fffaf0',47,5,2,30);b('#fffaf0',29,19,38,1);
+  disc(g,'#ffeeb8',58,12,5);disc(g,'#4d4a86',55,10,4);
+  [[33,9],[42,15],[36,27],[53,29],[63,24],[44,7]].forEach(p=>b('#fff6d8',...p,1,1));
+  b('#a8dcc5',23,2,7,36);b('#a8dcc5',66,2,7,36);b('#84c4a8',25,2,2,36);b('#84c4a8',69,2,2,36);
+  disc(g,'#f6dfc0',82,31,13);
+  b('#6b3a5e',81,30,2,15);b('#6b3a5e',77,44,10,2);for(let j=0;j<9;j++)b('#ffd978',78-j/2|0,22+j,9+j,1);
+  b('#c98a85',0,45,96,19);b('#e8b4a2',0,45,96,4);
+  b('#5f8a72',12,26,1,12);b('#5f8a72',17,29,1,9);paint(g,'flower',10,22);paint(g,'flower',15,26);b('#aed3ee',9,37,11,11);b('#d5eaf7',11,39,2,7);
+  paint(g,'cassette',28,41,2);paint(g,'envelope',59,46,2);
+  if(recorder){const d=f%2;[35,45].forEach(x=>b('#a63d70',x+d,47,2-d,1+d))}
+  paint(g,'heart',4,54);paint(g,'star',88,53);
+}
+room();setInterval(()=>{if(recorder){f++;room()}},350);
+
+/* recording */
+function keep(blob){
+  if(blob.size>2e6){$('status').textContent='That file is too long. Keep it under 2 MB.';return}
+  const r=new FileReader();
+  r.onload=()=>{audio=r.result;$('preview').src=audio;$('back').hidden=false;$('doodle').removeAttribute('hidden');$('status').textContent='Kept that one. Listen back, or try again.';ready()};
+  r.readAsDataURL(blob);
+}
+$('rec').onclick=async()=>{
+  if(recorder){recorder.stop();return}
+  $('rec').disabled=true;$('doodle').setAttribute('hidden','');
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const parts=[],r=new MediaRecorder(stream,{audioBitsPerSecond:24000});
+    let left=90;
+    const tick=()=>$('status').textContent=`I’m listening. ${left} seconds left.`;
+    const timer=setInterval(()=>{left--;tick();if(left<=0)r.stop()},1000);
+    r.ondataavailable=e=>parts.push(e.data);
+    r.onstop=()=>{clearInterval(timer);stream.getTracks().forEach(t=>t.stop());recorder=null;room();$('recl').textContent='Re-record';$('booth').classList.remove('on');keep(new Blob(parts,{type:r.mimeType}))};
+    r.start();recorder=r;tick();$('recl').textContent='Stop';$('booth').classList.add('on');
+  }catch(e){$('status').textContent='The microphone isn’t available. If you just allowed it, press record again, or choose a file.';$('upload').hidden=false}
+  $('rec').disabled=false;
+};
+$('file').onchange=e=>e.target.files[0]&&keep(e.target.files[0]);
+
+const val=id=>$(id).value.trim();
+const ready=()=>{$('seal').disabled=!(store&&(mode==='voice'?audio:mode==='letter'?val('text'):val('song')));$('fold').disabled=!(store&&val('thanks'))};
+$('song').oninput=$('thanks').oninput=ready;
+$('text').oninput=ready;
+function show(m){mode=m;['voice','letter','song','jar','focus'].forEach(k=>{document.querySelectorAll('.'+k).forEach(e=>e.hidden=k!==m);$('tab-'+k).setAttribute('aria-selected',k===m)});$('form').hidden=!['voice','letter','song'].includes(m);ready()}
+['voice','letter','song','jar','focus'].forEach(k=>$('tab-'+k).onclick=()=>show(k));
+show('voice');
+
+/* storage: private database, or this browser as a fallback */
+function cloud(db,uid){
+  const base='data/users/'+uid;
+  return{
+    async list(){const s=await db.collection(base).get();return s.docs.map(d=>({...d.data(),id:d.id}))},
+    async save(t,data){const n=Math.ceil(data.length/60000);for(let i=0;i<n;i++)await db.doc(`${base}/${t.id}/audio/${i}`).set({s:data.slice(i*60000,(i+1)*60000)});await db.doc(`${base}/${t.id}`).set({label:t.label,due:t.due,made:t.made,kind:t.kind||'voice',wax:t.wax||'',stamp:t.stamp||'',sticker:t.sticker||'',n})},
+    async load(t){let s='';for(let i=0;i<t.n;i++)s+=(await db.doc(`${base}/${t.id}/audio/${i}`).get()).data().s;return s},
+    async remove(t){await db.doc(`${base}/${t.id}`).delete();for(let i=0;i<t.n;i++)await db.doc(`${base}/${t.id}/audio/${i}`).delete()}
+  };
+}
+function browser(){
+  const read=()=>{try{return JSON.parse(localStorage.getItem('tapes'))||[]}catch(e){return[]}};
+  const write=a=>localStorage.setItem('tapes',JSON.stringify(a));
+  return{
+    async list(){return read()},
+    async save(t,data){write([...read(),{...t,data}])},
+    async load(t){return t.data},
+    async remove(t){write(read().filter(x=>x.id!==t.id))}
+  };
+}
+(async()=>{
+  try{
+    const db=window.claude&&await window.claude.use('db'),user=db&&await window.claude.use('user');
+    const uid=user&&await user.id();
+    store=uid?cloud(db,uid):browser();
+    tapes=await store.list();
+    say(uid?'Kept privately in your account.':'Kept in this browser only, so clearing its data erases them.');
+    draw();ready();
+  }catch(e){store=null;say('Your pocket didn’t open. Reload the page to try again.')}
+})();
+
+let wax='#b83b5e',mark='heart',fresh='';
+function choices(box,list,make){list.forEach((v,i)=>{const b=el('button','',$(box));make(b,v);b.setAttribute('aria-pressed',!i);b.onclick=()=>{[...$(box).children].forEach(c=>c.setAttribute('aria-pressed',c===b));box==='waxes'?wax=v:box==='stickers'?sticker=v:mark=v}})}
+choices('waxes',['#b83b5e','#7c5cbf','#3f7f6a','#c8892d'],(b,v)=>{b.className='wax';b.style.setProperty('--wax',v);b.setAttribute('aria-label',['Rose','Lavender','Sage','Honey'][$('waxes').children.length-1]+' wax')});
+choices('stamps',['heart','flower','star','cassette'],(b,v)=>{const c=el('canvas','',b,'px');c.dataset.s=v;sprite(c,3);b.setAttribute('aria-label',v+' stamp')});
+async function send(extra={}){
+  const kind=mode==='jar'?'star':mode,due=kind==='star'?Date.now():new Date($('when').value).getTime();
+  const data=kind==='voice'?audio:kind==='letter'?val('text'):kind==='star'?val('thanks'):JSON.stringify({song:val('song'),link:val('link'),why:val('why')});
+  const t={id:'t'+Date.now(),kind,label:val('label')||(kind==='song'?val('song'):'A note from me'),due,made:Date.now(),sticker:val('own')||sticker,...extra};
+  wake();$('seal').disabled=$('fold').disabled=true;say('Folding it up…');
+  try{await store.save(t,data)}catch(e){say('That didn’t save. Please try again.');ready();return}
+  if(kind==='voice'){audio=null;$('back').hidden=true;$('doodle').setAttribute('hidden','');$('recl').textContent='Record';$('status').textContent='Whenever you’re ready, we’re listening.'}
+  ({letter:['text'],song:['song','link','why'],star:['thanks']}[kind]||[]).forEach(i=>$(i).value='');
+  if(kind==='star')fresh=t.id;else{
+    $('label').value='';
+    const e=document.querySelector('.env'),c=e.querySelector('.stamp');
+    e.querySelector('.sheet').hidden=c.toggleAttribute('hidden',kind!=='letter');
+    e.style.setProperty('--wax',t.wax||'#a63d70');
+    if(t.stamp){c.dataset.s=t.stamp;sprite(c,5)}
+    $('sealed').hidden=false;setTimeout(()=>$('sealed').hidden=true,4800);
+  }
+  chime();ready();
+  try{tapes=await store.list();draw();say(kind==='star'?'A new star is in your jar.':'Your little message is tucked away safely!')}catch(e){say('Saved. Reload the page to see it.')}
+}
+$('seal').onclick=async()=>{
+  const due=new Date($('when').value).getTime();
+  if(!(due>Date.now())){say('Pick a date and time in the future.');return}
+  if(due>cap()){say('That is past your travel limit. Pick an earlier date or raise the limit.');return}
+  if(mode==='voice'&&!lock&&!await askPass())return;
+  mode==='letter'?$('chooser').hidden=false:send();
+};
+$('press').onclick=()=>{$('chooser').hidden=true;send({wax,stamp:mark})};
+$('later').onclick=()=>$('chooser').hidden=true;
+$('fold').onclick=()=>send();
+
+/* pocket and tree */
+const stamp=ms=>new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g,'');
+function until(ms){const s=Math.ceil(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`${d} days, ${h} hours`:h?`${h} hours, ${m} minutes`:`${m} min ${s%60} sec`}
+function later(t){const d=Math.floor((Date.now()-t.made)/864e5);return 'Playback mode: '+(d>=350&&d<=380?'one year later':d?d+(d>1?' days later':' day later'):'a little later')}
+function el(tag,text,parent,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+function card(t,parent){
+  const due=t.due<=Date.now(),c=el('article','',parent,'note');
+  el('h3',(t.sticker||'💌')+' '+t.label,c);
+  el('div',due?later(t):'Arrives '+new Date(t.due).toLocaleString(),c);
+  t.count=due?null:el('strong','Opens in '+until(t.due-Date.now()),c);
+  const row=el('div','',c,'row');
+  if(due){
+    const voice=!t.kind||t.kind==='voice',b=el('button',voice?'Answer':t.kind==='song'?'Open your song':'Open letter',row,'main');
+    b.onclick=async()=>{if(voice&&!await askPass())return;b.disabled=true;try{const data=await store.load(t);b.remove();if(voice){const a=el('audio','',c);a.controls=true;a.src=data;a.play().catch(()=>{})}else if(t.kind==='song')song(data,c);else el('p',data,c,'paper')}catch(e){b.disabled=false;say('That didn’t load. Try again.')}};
+  }else{
+    const a=el('a','Add to calendar',row,'btn');a.target='_blank';a.rel='noopener';
+    a.href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('A message from past you')}&details=${encodeURIComponent('Open Dear, Someday: '+t.label)}&dates=${stamp(t.due)}/${stamp(t.due+9e5)}`;
+  }
+  const x=el('button','Erase',row);
+  x.onclick=async()=>{if(x.textContent==='Erase'){x.textContent='Erase for good?';return}if((!t.kind||t.kind==='voice')&&!await askPass())return;try{await store.remove(t);tapes=tapes.filter(v=>v!==t);draw()}catch(e){say('Couldn’t erase that. Try again.')}};
+}
+function song(data,c){
+  const v=JSON.parse(data);el('p','♪ '+v.song,c);if(v.why)el('p',v.why,c,'hand');
+  const a=el('a','Play it',c,'btn');a.target='_blank';a.rel='noopener';
+  a.href=/^https:\/\//.test(v.link)?v.link:'https://www.youtube.com/results?search_query='+encodeURIComponent(v.song);
+}
+let turn=0,hung=[],held=false;
+const half=y=>Math.max(4,36*Math.sqrt(Math.max(0,1-((y-38)/32)**2))+Math.sin(y*.9)*2);
+function spin(){
+  const g=$('leaves').getContext('2d'),p=(c,x,y,w=1,h=1)=>box(g,c,Math.round(x),Math.round(y),w,h);
+  g.clearRect(0,0,80,100);p('#8fbf7f',14,94,52,4);p('#7a4e3a',35,55,10,40);p('#7a4e3a',31,92,18,3);
+  for(let y=7;y<70;y++){const w=Math.round(half(y));for(let x=-w;x<w;x++){
+    const a=Math.asin(x/w)+turn,h=Math.abs(Math.sin(Math.floor(a*6+y/5)*12.9+Math.floor(y/4)*78.2))*10%1;
+    p(Math.abs(x)>w*.82?'#3f6b46':h<.3?'#54875a':h<.72?'#73a96c':'#9bc97f',40+x,y);
+  }}
+  for(let i=0;i<22;i++){const a=i*2.4+turn,y=14+i*2.4;if(Math.cos(a)>0){const x=39+Math.sin(a)*half(y)*.85;p('#ffb7cd',x,y,3,2);p('#ffb7cd',x+1,y-1,1,4);p('#ffe28a',x+1,y)}}
+  hung.forEach(([m,i])=>{const y=20+i*23%44,a=i*2.4+turn;m.style.left=(40+Math.sin(a)*half(y)*.85)/.8+'%';m.style.top=y+'%';m.style.opacity=Math.cos(a)>0?1:.45;m.style.zIndex=Math.cos(a)>0?2:1});
+}
+function tree(list){
+  $('hung').textContent='';
+  hung=list.map((t,i)=>{
+    const m=el('button','',$('hung'),'mail'+(t.due<=Date.now()?' due':''));
+    if(t.wax)m.style.setProperty('--wax',t.wax);
+    m.setAttribute('aria-label','Letter: '+t.label);m.title=t.label;el('span',t.sticker||'',m);
+    m.onclick=()=>{$('reader').textContent='';card(t,$('reader'))};
+    return[m,i];
+  });
+  const n=list.length;$('treeline').textContent=n?`${n} ${n>1?'letters':'letter'} on your tree. Tap an envelope.`:'Your tree is ready for its first letter.';
+  spin();
+}
+const tr=$('tree');tr.onpointerenter=tr.onfocusin=()=>held=true;tr.onpointerleave=tr.onfocusout=()=>held=false;
+setInterval(()=>{if(mode==='letter'&&!held&&!matchMedia('(prefers-reduced-motion:reduce)').matches){turn+=.07;spin()}},110);
+function jar(list){
+  $('jar').textContent='';
+  const open=async t=>{try{$('drift').textContent=await store.load(t)}catch(e){say('That star didn’t open. Try again.')}};
+  list.slice(-42).forEach((t,i)=>{
+    const b=el('button','',$('jar'),t.id===fresh?'new':''),r=Math.floor(i/6);
+    b.setAttribute('aria-label','Gratitude star from '+new Date(t.made).toLocaleDateString());
+    b.style.cssText=`left:${3+i%6*15+r%2*4}%;bottom:${3+r*11+i*7%4}%;rotate:${i*47%60-30}deg;--c:${['#8fc99a','#f49ac1','#ffac7a','#8cbbe8','#ffd45c'][i%5]}`;
+    b.onclick=e=>{e.stopPropagation();open(t)};
+  });
+  $('jar').onclick=()=>list.length&&open(list[Math.floor(Math.random()*list.length)]);
+}
+function draw(){
+  lock=tapes.find(t=>t.kind==='lock');
+  tapes.sort((a,b)=>a.due-b.due);tapes.forEach(t=>t.open=t.due<=Date.now());
+  const voices=tapes.filter(t=>!t.kind||t.kind==='voice'),songs=tapes.filter(t=>t.kind==='song');
+  $('songs').textContent='';if(!songs.length)el('p','No songs waiting yet.',$('songs'));songs.forEach(t=>card(t,$('songs')));
+  jar(tapes.filter(t=>t.kind==='star').sort((a,b)=>a.made-b.made));
+  $('shelf').textContent='';$('reader').textContent='';
+  if(!voices.length)el('p','No message in your pocket yet.',$('shelf'));
+  voices.forEach(t=>card(t,$('shelf')));
+  tree(tapes.filter(t=>t.kind==='letter').sort((a,b)=>a.made-b.made));
+}
+setInterval(()=>{
+  if(tapes.some(t=>!t.open&&t.due<=Date.now())){chime();draw();return}
+  tapes.forEach(t=>t.count&&(t.count.textContent='Opens in '+until(t.due-Date.now())));
+},1000);
+
+/* limit and stickers */
+let sticker='🌷',lock=null;
+const cap=()=>{const d=new Date();d.setFullYear(d.getFullYear()+ +$('limit').value);return d.getTime()};
+function limit(){$('when').max=local(new Date(cap()));document.querySelectorAll('[data-y]').forEach(b=>b.disabled=+b.dataset.y>+$('limit').value);try{localStorage.setItem('limit',$('limit').value)}catch(e){}}
+try{$('limit').value=localStorage.getItem('limit')||'5'}catch(e){}
+$('limit').onchange=limit;limit();
+choices('stickers',['🌷','🧸','🎀','🍓','🌙','🐱','💌'],(b,v)=>b.textContent=v);
+
+/* passcode: a screen lock, stored as a hash */
+const hash=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))].join('.');
+function askPass(){return new Promise(done=>{
+  if(!store){done(false);return}
+  const setting=!lock,msg=t=>$('lockmsg').textContent=t,end=ok=>{$('lockbox').hidden=true;done(ok)};
+  $('lockbox').hidden=false;$('pass').value=$('hint').value='';$('hint').parentNode.hidden=!setting;
+  msg(setting?'Choose an easy passcode, at least 4 characters.':'Enter your passcode.'+(lock.label?' Hint: '+lock.label:''));
+  $('pass').focus();$('nope').onclick=()=>end(false);
+  $('ok').onclick=async()=>{
+    if(val('pass').length<4){msg('Use at least 4 characters.');return}
+    try{
+      const h=await hash(val('pass'));
+      if(setting){const rec={id:'lock',kind:'lock',label:val('hint'),due:0,made:Date.now(),n:1,data:h,open:true};await store.save(rec,h);tapes.push(rec);lock=rec;end(true)}
+      else if(h===await store.load(lock))end(true);else msg('Not quite. Try again.');
+    }catch(e){msg('That didn’t work. Try again.')}
+  };
+})}
+
+/* focus room */
+const SKY={Rain:['#3c4670','#6a7aa8','#2f4a3f','#cfe6ff',4],Sunset:['#f59a8b','#ffd59a','#6b4a6e','#fff3c4',.2],Meadow:['#a9d8f5','#e3f4ff','#6fae6a','#ff9fc0',.5],Snow:['#5a5f8f','#9aa3cc','#e9eefc','#ffffff',1]};
+let bg='Rain',tick=0,len=1500,left=len,end=0,noise=null;
+function backdrop(){
+  const g=$('backdrop').getContext('2d'),[a,b,c,d,v]=SKY[bg];
+  box(g,a,0,0,96,54);box(g,b,0,22,96,20);disc(g,'#fff0b8',76,12,6);disc(g,c,20,62,24);disc(g,c,72,66,28);
+  for(let i=0;i<30;i++)box(g,d,(i*37)%96,Math.floor(i*23+tick*v)%54,1,v>2?3:1);
+  paint(g,'flower',44,37);
+}
+function sound(kind){
+  if(noise)noise.stop();noise=null;wake();if(!kind||!ctx)return;
+  const n=ctx.sampleRate*4,buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0);let low=0;
+  for(let i=0;i<n;i++){const w=Math.random()*2-1;low=(low+.02*w)/1.02;d[i]=kind==='Rain'?w*.25:kind==='Waves'?low*3.5*(.55-.45*Math.cos(i/n*2*Math.PI)):low*1.5+(Math.random()<.0004?w:0)}
+  noise=ctx.createBufferSource();const f=ctx.createBiquadFilter(),g=ctx.createGain();
+  noise.buffer=buf;noise.loop=true;f.frequency.value=kind==='Rain'?2500:6000;g.gain.value=.25;noise.connect(f).connect(g).connect(ctx.destination);noise.start();
+}
+Object.keys(SKY).forEach(k=>el('button',k,$('skies')).onclick=()=>{bg=k;backdrop()});
+['Rain','Waves','Fireplace','Quiet'].forEach(k=>el('button',k,$('sounds')).onclick=()=>sound(k==='Quiet'?null:k));
+const clock=()=>$('clock').textContent=String(left/60|0).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{len=left=b.dataset.f*60;end=0;$('go').textContent='Start';clock()});
+$('go').onclick=()=>{wake();end=end?0:Date.now()+left*1000;$('go').textContent=end?'Pause':'Start'};
+setInterval(()=>{if(!end)return;left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){end=0;left=len;chime();$('go').textContent='Start';say('Focus time done. You did well.')}clock()},250);
+backdrop();setInterval(()=>{if(mode==='focus'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){tick++;backdrop()}},160);
+
+</script>
+</body>
+</html>
